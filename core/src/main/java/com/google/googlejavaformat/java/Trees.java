@@ -208,7 +208,7 @@ class Trees {
   private static @Nullable Class<?> getEndPosTableClass() {
     try {
       return Class.forName("com.sun.tools.javac.tree.EndPosTable");
-    } catch (ClassNotFoundException e) {
+    } catch (ClassNotFoundException _) {
       // JDK versions after https://bugs.openjdk.org/browse/JDK-8372948
       return null;
     }

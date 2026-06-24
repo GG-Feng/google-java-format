@@ -88,11 +88,17 @@ public final class StringWrapper {
       if (!expected.equals(actual)) {
         throw new FormatterException(
             String.format(
-                "Something has gone terribly wrong. We planned to make the below formatting change,"
-                    + " but have aborted because it would unexpectedly change the AST.\n"
-                    + "Please file a bug: "
-                    + "https://github.com/google/google-java-format/issues/new"
-                    + "\n\n=== Actual: ===\n%s\n=== Expected: ===\n%s\n",
+                """
+                Something has gone terribly wrong. We planned to make the below formatting change,\
+                 but have aborted because it would unexpectedly change the AST.
+                Please file a bug: \
+                https://github.com/google/google-java-format/issues/new
+                
+                === Actual: ===
+                %s
+                === Expected: ===
+                %s
+                """,
                 actual, expected));
       }
     }
@@ -192,7 +198,7 @@ public final class StringWrapper {
 
         String prefix = deindent ? "" : " ".repeat(leadingWhitespace);
 
-        StringBuilder output = new StringBuilder(prefix).append(initialLines.get(0).stripLeading());
+        StringBuilder output = new StringBuilder(prefix).append(initialLines.getFirst().stripLeading());
         for (int i = 0; i < lines.size(); i++) {
           String line = lines.get(i);
           String trimmed = line.stripTrailing();
@@ -238,7 +244,7 @@ public final class StringWrapper {
         // to be wrapped.
         List<Tree> flat = flatten(input, unit, path, enclosing, first);
         // Zero-indexed start column
-        int startColumn = lineMap.getColumnNumber(getStartPosition(flat.get(0))) - 1;
+        int startColumn = lineMap.getColumnNumber(getStartPosition(flat.getFirst())) - 1;
 
         // Handling leaving trailing non-string tokens at the end of the literal,
         // e.g. the trailing `);` in `foo("...");`.
@@ -252,7 +258,7 @@ public final class StringWrapper {
         // Get the original source text of the string literals, excluding `"` and `+`.
         ImmutableList<String> components = stringComponents(input, unit, flat);
         replacements.put(
-            Range.closedOpen(getStartPosition(flat.get(0)), getEndPosition(getLast(flat), unit)),
+            Range.closedOpen(getStartPosition(flat.getFirst()), getEndPosition(getLast(flat), unit)),
             reflow(separator, columnLimit, startColumn, trailing, components, first.get()));
       }
     }

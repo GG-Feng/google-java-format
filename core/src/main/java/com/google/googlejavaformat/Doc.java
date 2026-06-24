@@ -260,7 +260,7 @@ public abstract class Doc {
 
       state =
           computeBreakAndSplit(
-              commentsHelper, maxWidth, state, /* optBreakDoc= */ Optional.empty(), splits.get(0));
+              commentsHelper, maxWidth, state, /* optBreakDoc= */ Optional.empty(), splits.getFirst());
 
       // Handle following breaks and split.
       for (int i = 0; i < breaks.size(); i++) {
@@ -315,7 +315,7 @@ public abstract class Doc {
 
     private void writeFilled(Output output) {
       // Handle first split.
-      for (Doc doc : splits.get(0)) {
+      for (Doc doc : splits.getFirst()) {
         doc.write(output);
       }
       // Handle following breaks and split.

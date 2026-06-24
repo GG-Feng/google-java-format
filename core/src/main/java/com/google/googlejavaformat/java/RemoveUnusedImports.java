@@ -126,7 +126,7 @@ public class RemoveUnusedImports {
     private static Method caseTreeGetLabels() {
       try {
         return CaseTree.class.getMethod("getLabels");
-      } catch (NoSuchMethodException e) {
+      } catch (NoSuchMethodException _) {
         return null;
       }
     }
@@ -291,7 +291,7 @@ public class RemoveUnusedImports {
   private static @Nullable Method getQualifiedIdentifierMethod() {
     try {
       return JCImport.class.getMethod("getQualifiedIdentifier");
-    } catch (NoSuchMethodException e) {
+    } catch (NoSuchMethodException _) {
       return null;
     }
   }
@@ -311,7 +311,7 @@ public class RemoveUnusedImports {
   private static @Nullable Method getIsModuleMethod() {
     try {
       return ImportTree.class.getMethod("isModule");
-    } catch (NoSuchMethodException ignored) {
+    } catch (NoSuchMethodException _) {
       return null;
     }
   }

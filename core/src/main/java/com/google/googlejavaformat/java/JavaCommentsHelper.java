@@ -93,7 +93,7 @@ final class JavaCommentsHelper implements CommentsHelper {
     }
 
     // output the first line at the current column
-    builder.append(lines.get(0));
+    builder.append(lines.getFirst());
 
     // output all trailing lines with plausible indentation
     for (int i = 1; i < lines.size(); ++i) {
@@ -112,7 +112,7 @@ final class JavaCommentsHelper implements CommentsHelper {
   private String indentLineComments(Tok tok, List<String> lines, int column0) {
     lines = wrapLineComments(tok, lines, column0);
     StringBuilder builder = new StringBuilder();
-    builder.append(lines.get(0).trim());
+    builder.append(lines.getFirst().trim());
     String indentString = Strings.repeat(" ", column0);
     for (int i = 1; i < lines.size(); ++i) {
       builder.append(lineSeparator).append(indentString).append(lines.get(i).trim());
@@ -166,7 +166,7 @@ final class JavaCommentsHelper implements CommentsHelper {
   // Add a +1 indent before '*', and add the '*' if necessary.
   private String indentJavadoc(List<String> lines, int column0) {
     StringBuilder builder = new StringBuilder();
-    builder.append(lines.get(0).trim());
+    builder.append(lines.getFirst().trim());
     int indent = column0 + 1;
     String indentString = Strings.repeat(" ", indent);
     for (int i = 1; i < lines.size(); ++i) {

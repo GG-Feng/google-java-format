@@ -70,7 +70,7 @@ public class NewlinesTest {
     try {
       it.next();
       fail();
-    } catch (NoSuchElementException e) {
+    } catch (NoSuchElementException _) {
       // expected
     }
 
@@ -80,7 +80,7 @@ public class NewlinesTest {
     try {
       it.next();
       fail();
-    } catch (NoSuchElementException e) {
+    } catch (NoSuchElementException _) {
       // expected
     }
   }
@@ -93,7 +93,7 @@ public class NewlinesTest {
     try {
       it.next();
       fail();
-    } catch (NoSuchElementException e) {
+    } catch (NoSuchElementException _) {
       // expected
     }
 
@@ -103,7 +103,7 @@ public class NewlinesTest {
     try {
       it.next();
       fail();
-    } catch (NoSuchElementException e) {
+    } catch (NoSuchElementException _) {
       // expected
     }
   }

@@ -34,12 +34,12 @@ val googleJavaFormatVersion = "1.35.0"
 val pluginPatchVersion = "0"
 
 java {
-  toolchain { languageVersion = JavaLanguageVersion.of(21) }
-  sourceCompatibility = JavaVersion.VERSION_21
-  targetCompatibility = JavaVersion.VERSION_21
+  toolchain { languageVersion = JavaLanguageVersion.of(25) }
+  sourceCompatibility = JavaVersion.VERSION_25
+  targetCompatibility = JavaVersion.VERSION_25
 }
 
-kotlin { jvmToolchain(21) }
+kotlin { jvmToolchain(25) }
 
 intellijPlatform {
   pluginConfiguration {

@@ -83,7 +83,7 @@ final class DimensionHelpers {
     int idx = 0;
     for (List<AnnotationTree> dim : dims) {
       if (!dim.isEmpty()) {
-        int pos = ((JCTree) dim.get(0)).getStartPosition();
+        int pos = ((JCTree) dim.getFirst()).getStartPosition();
         if (pos < lastPos) {
           List<List<AnnotationTree>> list = new ArrayList<>(dims);
           Collections.rotate(list, -(lastAnnotation + 1));

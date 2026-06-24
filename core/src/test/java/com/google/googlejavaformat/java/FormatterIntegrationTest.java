@@ -31,7 +31,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -64,13 +63,13 @@ public class FormatterIntegrationTest {
 
   @Parameters(name = "{index}: {0}")
   public static Iterable<Object[]> data() throws IOException {
-    Path testDataPath = Paths.get("com/google/googlejavaformat/java/testdata");
+    Path testDataPath = Path.of("com/google/googlejavaformat/java/testdata");
     ClassLoader classLoader = FormatterIntegrationTest.class.getClassLoader();
     Map<String, String> inputs = new TreeMap<>();
     Map<String, String> outputs = new TreeMap<>();
     for (ResourceInfo resourceInfo : ClassPath.from(classLoader).getResources()) {
       String resourceName = resourceInfo.getResourceName();
-      Path resourceNamePath = Paths.get(resourceName);
+      Path resourceNamePath = Path.of(resourceName);
       if (resourceNamePath.startsWith(testDataPath)) {
         Path subPath = testDataPath.relativize(resourceNamePath);
         assertEquals("bad testdata file names", 1, subPath.getNameCount());

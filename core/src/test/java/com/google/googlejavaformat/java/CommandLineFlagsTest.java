@@ -32,14 +32,14 @@ public class CommandLineFlagsTest {
     try {
       Main.processArgs("-i");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
 
     try {
       Main.processArgs("-i", "-");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
 
@@ -54,14 +54,14 @@ public class CommandLineFlagsTest {
     try {
       Main.processArgs("-lines", "10");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
 
     try {
       Main.processArgs("-lines", "10", "Foo.java", "Bar.java");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
 
@@ -70,14 +70,14 @@ public class CommandLineFlagsTest {
     try {
       Main.processArgs("-offset", "10", "-length", "10");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
 
     try {
       Main.processArgs("-offset", "10", "-length", "10", "Foo.java", "Bar.java");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
   }
@@ -91,14 +91,14 @@ public class CommandLineFlagsTest {
     try {
       Main.processArgs("-offset", "10", "-length", "20", "-offset", "50", "Foo.java");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
 
     try {
       Main.processArgs("-offset", "10", "-length", "20", "-length", "50", "Foo.java");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
   }
@@ -112,14 +112,14 @@ public class CommandLineFlagsTest {
     try {
       Main.processArgs();
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
 
     try {
       Main.processArgs("-aosp");
       fail();
-    } catch (UsageException e) {
+    } catch (UsageException _) {
       // expected
     }
   }

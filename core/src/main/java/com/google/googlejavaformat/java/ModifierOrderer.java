@@ -66,7 +66,7 @@ final class ModifierOrderer {
     }
 
     private Token first() {
-      return tokens.get(0);
+      return tokens.getFirst();
     }
 
     private Token last() {
@@ -178,7 +178,7 @@ final class ModifierOrderer {
 
   private static @Nullable Modifier asModifier(ImmutableList<Token> tokens) {
     if (tokens.size() == 1) {
-      return asModifier(tokens.get(0));
+      return asModifier(tokens.getFirst());
     }
     Modifier modifier = asModifier(getLast(tokens));
     if (modifier == null) {

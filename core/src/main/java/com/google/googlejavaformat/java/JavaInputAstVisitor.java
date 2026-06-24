@@ -220,7 +220,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
   /** Whether to allow leading blank lines in blocks. */
   private enum AllowLeadingBlankLine {
     YES,
-    NO;
+    NO
   }
 
   /** Whether to allow trailing blank lines in blocks. */
@@ -1036,7 +1036,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
       DeclarationKind declarationKind,
       Direction annotationDirection) {
     if (fragments.size() == 1) {
-      VariableTree fragment = fragments.get(0);
+      VariableTree fragment = fragments.getFirst();
       if (declarationKind == DeclarationKind.FIELD) {
         recordMarkdownJavadocPosition(fragment);
       }
@@ -1081,11 +1081,11 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
     builder.open(plusFour);
     builder.open(
         node.getInitializer().size() > 1
-                && node.getInitializer().get(0).getKind() == Tree.Kind.EXPRESSION_STATEMENT
+                && node.getInitializer().getFirst().getKind() == Tree.Kind.EXPRESSION_STATEMENT
             ? plusFour
             : ZERO);
     if (!node.getInitializer().isEmpty()) {
-      if (node.getInitializer().get(0).getKind() == VARIABLE) {
+      if (node.getInitializer().getFirst().getKind() == VARIABLE) {
         PeekingIterator<StatementTree> it =
             Iterators.peekingIterator(node.getInitializer().iterator());
         visitVariables(
@@ -1227,7 +1227,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
   private static @Nullable Method getIsModuleMethod() {
     try {
       return ImportTree.class.getMethod("isModule");
-    } catch (NoSuchMethodException ignored) {
+    } catch (NoSuchMethodException _) {
       return null;
     }
   }
@@ -1271,7 +1271,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
     walkInfix(precedence(node), node, operands, operators);
     FillMode fillMode = hasOnlyShortItems(operands) ? INDEPENDENT : UNIFIED;
     builder.open(plusFour);
-    scan(operands.get(0), null);
+    scan(operands.getFirst(), null);
     int operatorsN = operators.size();
     for (int i = 0; i < operatorsN; i++) {
       builder.breakOp(fillMode, " ", ZERO);
@@ -1485,7 +1485,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
             == COMPACT_RECORD_CONSTRUCTOR;
 
     if (!node.getTypeParameters().isEmpty() && !annotations.isEmpty()) {
-      int typeParameterStart = getStartPosition(node.getTypeParameters().get(0));
+      int typeParameterStart = getStartPosition(node.getTypeParameters().getFirst());
       for (int i = 0; i < annotations.size(); i++) {
         if (getStartPosition(annotations.get(i)) > typeParameterStart) {
           returnTypeAnnotations = annotations.subList(i, annotations.size());
@@ -2373,7 +2373,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
         visitVariables(
             fragments,
             DeclarationKind.NONE,
-            canLocalHaveHorizontalAnnotations(fragments.get(0).getModifiers()));
+            canLocalHaveHorizontalAnnotations(fragments.getFirst().getModifiers()));
       } else {
         scan(tree, null);
       }
@@ -2703,7 +2703,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
     builder.breakOp(" ");
     token("|");
     builder.space();
-    Tree last = union.get(union.size() - 1);
+    Tree last = union.getLast();
     declareOne(
         DeclarationKind.NONE,
         Direction.HORIZONTAL,
@@ -2741,7 +2741,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
 
   private void visitFormals(
       Optional<VariableTree> receiver, List<? extends VariableTree> parameters) {
-    if (!receiver.isPresent() && parameters.isEmpty()) {
+    if (receiver.isEmpty() && parameters.isEmpty()) {
       return;
     }
     builder.open(ZERO);
@@ -3093,7 +3093,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
       prefixes.add(firstInvocationIndex);
     }
 
-    if (prefixes.isEmpty() && items.get(0) instanceof IdentifierTree identifierTree) {
+    if (prefixes.isEmpty() && items.getFirst() instanceof IdentifierTree identifierTree) {
       switch (identifierTree.getName().toString()) {
         case "this", "super" -> prefixes.add(1);
         default -> {}
@@ -3410,7 +3410,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
       } else if (isFormatMethod(arguments)) {
         builder.breakOp();
         builder.open(ZERO);
-        scan(arguments.get(0), null);
+        scan(arguments.getFirst(), null);
         token(",");
         builder.breakOp(" ");
         builder.open(ZERO);
@@ -3464,7 +3464,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
     if (arguments.size() < 2) {
       return false;
     }
-    return isStringConcat(arguments.get(0));
+    return isStringConcat(arguments.getFirst());
   }
 
   private static final Pattern FORMAT_SPECIFIER = Pattern.compile("%|\\{[0-9]\\}");
@@ -3528,7 +3528,7 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
       }
       rows.add(row);
     }
-    int size0 = rows.get(0).size();
+    int size0 = rows.getFirst().size();
     if (!expressionsAreParallel(rows, 0, rows.size())) {
       return -1;
     }
@@ -3811,8 +3811,8 @@ class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
   private void declareMany(List<VariableTree> fragments, Direction annotationDirection) {
     builder.open(ZERO);
 
-    ModifiersTree modifiers = fragments.get(0).getModifiers();
-    Tree type = fragments.get(0).getType();
+    ModifiersTree modifiers = fragments.getFirst().getModifiers();
+    Tree type = fragments.getFirst().getType();
 
     visitAndBreakModifiers(
         modifiers, annotationDirection, /* declarationAnnotationBreak= */ Optional.empty());

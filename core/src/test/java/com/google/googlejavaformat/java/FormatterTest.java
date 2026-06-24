@@ -653,12 +653,14 @@ class T {
     assertThat(
             new Formatter()
                 .formatSource(
-                    "class Foo {\n"
-                        + "  void f() {\n"
-                        + "    int x = 0; // comment\t\t\t\n"
-                        + "    return;\n"
-                        + "  }\n"
-                        + "}\n"))
+                    """
+                    class Foo {
+                      void f() {
+                        int x = 0; // comment			
+                        return;
+                      }
+                    }
+                    """))
         .isEqualTo(
             """
             class Foo {

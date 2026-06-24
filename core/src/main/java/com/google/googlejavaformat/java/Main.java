@@ -29,7 +29,6 @@ import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -144,7 +143,7 @@ public final class Main {
         errWriter.println("Skipping non-Java file: " + fileName);
         continue;
       }
-      Path path = Paths.get(fileName);
+      Path path = Path.of(fileName);
       try {
         String input = new String(Files.readAllBytes(path), UTF_8);
         cs.submit(new FormatFileCallable(parameters, path, input, options));

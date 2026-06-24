@@ -132,7 +132,7 @@ final class JavacTokens {
       Object instance;
       try {
         instance = JavaTokenizer.class.getDeclaredField("reader").get(this);
-      } catch (ReflectiveOperationException e) {
+      } catch (ReflectiveOperationException _) {
         instance = this;
       }
       try {

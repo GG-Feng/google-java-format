@@ -26,7 +26,6 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -131,11 +130,11 @@ final class CommandLineOptionsParser {
     List<String> args = COLON_SPLITTER.splitToList(arg);
     return switch (args.size()) {
       case 1 -> {
-        int line = Integer.parseInt(args.get(0)) - 1;
+        int line = Integer.parseInt(args.getFirst()) - 1;
         yield Range.closedOpen(line, line + 1);
       }
       case 2 -> {
-        int line0 = Integer.parseInt(args.get(0)) - 1;
+        int line0 = Integer.parseInt(args.getFirst()) - 1;
         int line1 = Integer.parseInt(args.get(1)) - 1;
         yield Range.closedOpen(line0, line1 + 1);
       }
@@ -157,7 +156,7 @@ final class CommandLineOptionsParser {
       } else if (arg.startsWith("@@")) {
         expanded.add(arg.substring(1));
       } else {
-        Path path = Paths.get(arg.substring(1));
+        Path path = Path.of(arg.substring(1));
         try {
           String sequence = new String(Files.readAllBytes(path), UTF_8);
           expandParamsFiles(ARG_SPLITTER.split(sequence), expanded);

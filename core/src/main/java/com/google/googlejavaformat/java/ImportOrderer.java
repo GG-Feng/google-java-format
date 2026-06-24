@@ -64,7 +64,7 @@ public class ImportOrderer {
 
   private String reorderImports() throws FormatterException {
     Optional<Integer> maybeFirstImport = findIdentifier(0, IMPORT_OR_CLASS_START);
-    if (!maybeFirstImport.isPresent() || !tokenAt(maybeFirstImport.get()).equals("import")) {
+    if (maybeFirstImport.isEmpty() || !tokenAt(maybeFirstImport.get()).equals("import")) {
       // No imports, so nothing to do.
       return text;
     }
@@ -356,7 +356,7 @@ public class ImportOrderer {
 
     // Pretend that the first import was preceded by another import of the same kind, so we don't
     // insert a newline there.
-    Import prevImport = imports.iterator().next();
+    Import prevImport = imports.getFirst();
 
     StringBuilder sb = new StringBuilder();
     for (Import currImport : imports) {

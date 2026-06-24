@@ -91,7 +91,7 @@ public final class JavadocFormatter {
     ImmutableList<Token> tokens;
     try {
       tokens = lex(inputForLexer, classicJavadoc);
-    } catch (LexException e) {
+    } catch (LexException _) {
       return input;
     }
     String result = render(tokens, blockIndent, classicJavadoc);

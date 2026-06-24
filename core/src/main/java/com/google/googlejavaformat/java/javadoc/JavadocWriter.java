@@ -362,7 +362,7 @@ final class JavadocWriter {
     }
     flushWhitespace();
     List<String> lines = token.value().lines().toList();
-    output.append(lines.get(0));
+    output.append(lines.getFirst());
     for (String line : lines.subList(1, lines.size())) {
       writeNewline(AutoIndent.NO_AUTO_INDENT);
       output.append(line);

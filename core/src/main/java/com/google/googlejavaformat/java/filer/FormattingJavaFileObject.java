@@ -77,7 +77,7 @@ final class FormattingJavaFileObject extends ForwardingJavaFileObject<JavaFileOb
                   return fileObject.openWriter();
                 }
               });
-        } catch (FormatterException e) {
+        } catch (FormatterException _) {
           // An exception will happen when the code being formatted has an error. It's better to
           // log the exception and emit unformatted code so the developer can view the code which
           // caused a problem.

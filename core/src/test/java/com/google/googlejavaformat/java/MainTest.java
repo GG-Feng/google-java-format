@@ -32,7 +32,6 @@ import java.io.StringWriter;
 import java.lang.ProcessBuilder.Redirect;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.attribute.PosixFilePermission;
 import java.util.EnumSet;
 import java.util.Locale;
@@ -98,7 +97,7 @@ public class MainTest {
     Files.write(path, "class Test {}\n".getBytes(UTF_8));
     try {
       Files.setPosixFilePermissions(path, EnumSet.of(PosixFilePermission.OWNER_READ));
-    } catch (UnsupportedOperationException e) {
+    } catch (UnsupportedOperationException _) {
       return;
     }
     Main main =
@@ -115,7 +114,7 @@ public class MainTest {
     Process process =
         new ProcessBuilder(
                 ImmutableList.<String>builder()
-                    .add(Paths.get(JAVA_HOME.value()).resolve("bin/java").toString())
+                    .add(Path.of(JAVA_HOME.value()).resolve("bin/java").toString())
                     .addAll(ADD_EXPORTS)
                     .add("-cp")
                     .add(JAVA_CLASS_PATH.value())
@@ -450,7 +449,7 @@ class Test {
     Process process =
         new ProcessBuilder(
                 ImmutableList.<String>builder()
-                    .add(Paths.get(JAVA_HOME.value()).resolve("bin/java").toString())
+                    .add(Path.of(JAVA_HOME.value()).resolve("bin/java").toString())
                     .addAll(ADD_EXPORTS)
                     .add("-cp")
                     .add(JAVA_CLASS_PATH.value())
@@ -478,7 +477,7 @@ class Test {
     Process process =
         new ProcessBuilder(
                 ImmutableList.<String>builder()
-                    .add(Paths.get(JAVA_HOME.value()).resolve("bin/java").toString())
+                    .add(Path.of(JAVA_HOME.value()).resolve("bin/java").toString())
                     .addAll(ADD_EXPORTS)
                     .add("-cp")
                     .add(JAVA_CLASS_PATH.value())

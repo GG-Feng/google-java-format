@@ -664,7 +664,7 @@ public final class PartialFormattingTest {
         new Formatter()
             .getFormatReplacements(input, ImmutableList.of(Range.closedOpen(start, start + 1)));
     assertThat(ranges).hasSize(1);
-    Replacement replacement = ranges.get(0);
+    Replacement replacement = ranges.getFirst();
     assertThat(replacement.replacementString())
         .isEqualTo(
             lines(
